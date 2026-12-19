@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Block Merge: offline edits, merged block by block</title>
+  <meta name="description" content="A sandbox where two simulated devices edit the same block page offline, then sync. See which edits merge cleanly and how conflicts are resolved.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>Block Merge</h1>
+      <p class="tagline">Two devices edited the same page while offline. Sync them and watch, block by block, which edits merge cleanly, which ones conflict, and how each conflict gets resolved.</p>
+      <p class="inspired">Inspired by problems in collaborative document editing.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="controls" aria-label="Sync controls">
+      <label for="policy">Conflict policy</label>
+      <select id="policy">
+        <option value="ask" selected>Ask me</option>
+        <option value="last-writer">Last writer wins</option>
+        <option value="keep-both">Keep both (duplicate block)</option>
+      </select>
+      <button id="sync" class="primary">Sync</button>
+      <button id="reset">Reset sample</button>
+      <p id="hint" class="hint" aria-live="polite"></p>
+    </section>
+
+    <div class="columns">
+      <div id="laptop"></div>
+      <div id="server"></div>
+      <div id="phone"></div>
+    </div>
+
+    <div class="lower">
+      <div id="conflicts"></div>
+      <div id="log"></div>
+    </div>
+
+    <section class="panel how">
+      <h2>How the merge works</h2>
+      <ol>
+        <li>Every block has a version number. Each device remembers the version it last saw (its <em>base</em>).</li>
+        <li>On Sync, all pending edits from online devices are replayed oldest first.</li>
+        <li>If a block changed since the device's base, and someone else changed it, the edit is a <strong>conflict</strong>. Otherwise it merges cleanly.</li>
+        <li>Conflicts go to the chosen policy: last writer wins, keep both, or wait for you to choose.</li>
+      </ol>
+      <p class="muted small">Try it: edit a block on both devices, tick "Stay offline" on one, or switch the policy, then Sync again.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://github.com/ssikder2/offline-block-merge">Built by Shams Sikder with Claude Code</a>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
